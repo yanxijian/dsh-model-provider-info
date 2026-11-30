@@ -478,7 +478,12 @@ window.__ModuleLoader__.load({
 
         // An explicit per-provider colour always wins, including on DeepSeek's
         // own routes: choosing a colour for one is a request to see it.
-        const colored = override !== undefined || (!firstParty && (placement !== 'option' || current.colorRows))
+        // The expanded list follows the global switch alone, so one row never
+        // looks different from its neighbours just because that provider owns a
+        // colour. Everywhere else an explicit per-provider colour wins.
+        const colored = placement === 'option'
+          ? current.colorRows && !firstParty
+          : override !== undefined || !firstParty
         const accent = override ?? current.accent
         const providerStyle = colored
           ? { ...providerChipStyle(accent, placement !== 'option'), marginRight: '4px' }
@@ -513,6 +518,22 @@ window.__ModuleLoader__.load({
     function createSettingsCard(t) {
       return function ProviderLabelSettings() {
         const current = useSettings()
+        // One shared grid so the swatch and both checkboxes sit on the same
+        // left edge and each control centres on its label's first line.
+        const rowStyle = {
+          display: 'grid',
+          gridTemplateColumns: '20px 1fr',
+          columnGap: '10px',
+          alignItems: 'start',
+        }
+        const controlCell = { display: 'flex', alignItems: 'center', height: '20px' }
+        const rowLabel = { display: 'flex', flexDirection: 'column', gap: '2px' }
+
+        /** One label + hint block beside a control. */
+        const describe = (label, hint) => h('span', { style: rowLabel },
+          h('span', { style: labelStyle }, label),
+          h('span', { style: { ...hintStyle, margin: 0 } }, hint))
+
         return h('section', {
           style: {
             display: 'flex',
@@ -530,35 +551,37 @@ window.__ModuleLoader__.load({
             h('h3', { style: { margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--dsw-alias-label-primary)' } }, t('title')),
             h('p', { style: hintStyle }, t('description'))),
 
-          h('div', { style: { display: 'flex', alignItems: 'center', gap: '8px' } },
-            ColorPicker({
-              background: current.accent,
-              inputValue: current.accent,
-              size: 18,
-              title: t('accent'),
-              customLabel: t('custom'),
-              onCommit: hex => { patchSettings({ accent: hex }) },
-            }),
-            h('span', { style: labelStyle }, t('accent')),
-            h('span', { style: { fontSize: '12px', color: 'var(--dsw-alias-label-tertiary)' } }, t('accentHint'))),
+          h('div', { style: rowStyle },
+            h('span', { style: controlCell },
+              ColorPicker({
+                background: current.accent,
+                inputValue: current.accent,
+                size: 18,
+                title: t('accent'),
+                customLabel: t('custom'),
+                onCommit: hex => { patchSettings({ accent: hex }) },
+              })),
+            describe(t('accent'), t('accentHint'))),
 
-          h('label', { style: { display: 'flex', gap: '8px', alignItems: 'flex-start', cursor: 'pointer' } },
-            h('input', {
-              type: 'checkbox',
-              checked: current.colorRows,
-              onChange: event => { patchSettings({ colorRows: event.target.checked }) },
-              style: { marginTop: '2px' },
-            }),
-            h('span', null, h('span', { style: labelStyle }, t('rows')), h('p', { style: hintStyle }, t('rowsHint')))),
+          h('label', { style: { ...rowStyle, cursor: 'pointer' } },
+            h('span', { style: controlCell },
+              h('input', {
+                type: 'checkbox',
+                checked: current.colorRows,
+                onChange: event => { patchSettings({ colorRows: event.target.checked }) },
+                style: { width: '16px', height: '16px', margin: 0, cursor: 'pointer' },
+              })),
+            describe(t('rows'), t('rowsHint'))),
 
-          h('label', { style: { display: 'flex', gap: '8px', alignItems: 'flex-start', cursor: 'pointer' } },
-            h('input', {
-              type: 'checkbox',
-              checked: current.showOfficialProvider,
-              onChange: event => { patchSettings({ showOfficialProvider: event.target.checked }) },
-              style: { marginTop: '2px' },
-            }),
-            h('span', null, h('span', { style: labelStyle }, t('official')), h('p', { style: hintStyle }, t('officialHint')))))
+          h('label', { style: { ...rowStyle, cursor: 'pointer' } },
+            h('span', { style: controlCell },
+              h('input', {
+                type: 'checkbox',
+                checked: current.showOfficialProvider,
+                onChange: event => { patchSettings({ showOfficialProvider: event.target.checked }) },
+                style: { width: '16px', height: '16px', margin: 0, cursor: 'pointer' },
+              })),
+            describe(t('official'), t('officialHint'))))
       }
     }
 
