@@ -476,13 +476,14 @@ window.__ModuleLoader__.load({
             placement === 'trigger' ? null : badge)
         }
 
-        // An explicit per-provider colour always wins, including on DeepSeek's
-        // own routes: choosing a colour for one is a request to see it.
-        // The expanded list follows the global switch alone, so one row never
-        // looks different from its neighbours just because that provider owns a
-        // colour. Everywhere else an explicit per-provider colour wins.
+        // The expanded list follows the global switch alone, so every row obeys
+        // it: off means no row is coloured, on means every row is — including
+        // DeepSeek's own, which then take their own colour or the default one.
+        // A per-provider colour never decides *whether* a row is coloured, only
+        // which colour it uses. Elsewhere an explicit colour still wins, because
+        // choosing one is a request to see it.
         const colored = placement === 'option'
-          ? current.colorRows && !firstParty
+          ? current.colorRows
           : override !== undefined || !firstParty
         const accent = override ?? current.accent
         const providerStyle = colored
