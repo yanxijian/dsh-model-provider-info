@@ -69,7 +69,7 @@
       "globs": [
         "*.md"
       ],
-      "pattern": "(\u00c3|\u00c2|\u00e2\u20ac|\u00ef\u00bc|\u00e3\u20ac)",
+      "pattern": "(Ã|Â|â€|ï¼|ã€)",
       "message": "mojibake: this file was rewritten through a wrong code page; re-save it as UTF-8"
     }
   ],
@@ -81,22 +81,22 @@
   "versions": [],
   "changelog": null,
   "required_files": [
-    "README.md",
-    "README.zh-CN.md",
+    ".gitattributes",
+    ".githooks/commit-msg",
+    ".githooks/pre-commit",
+    ".github/workflows/hygiene.yml",
+    "LICENSE",
+    "README.en.md",
     "README.ja.md",
     "README.ko.md",
-    "LICENSE",
-    "package.json",
+    "README.md",
     "client.js",
-    "index.js",
     "cordis.patch.yml",
     "icon.svg",
+    "index.js",
+    "package.json",
     "repo-rules.json",
-    ".gitattributes",
-    "scripts/repo_rules.py",
-    ".githooks/pre-commit",
-    ".githooks/commit-msg",
-    ".github/workflows/hygiene.yml"
+    "scripts/repo_rules.py"
   ],
   "markdown": {
     "globs": [
@@ -107,7 +107,7 @@
     "languages": {
       "default": "README.md",
       "variants": [
-        "README.zh-CN.md",
+        "README.en.md",
         "README.ja.md",
         "README.ko.md"
       ],
@@ -118,7 +118,7 @@
   "readme_badges": {
     "files": [
       "README.md",
-      "README.zh-CN.md",
+      "README.en.md",
       "README.ja.md",
       "README.ko.md"
     ],
@@ -139,8 +139,8 @@
     ]
   },
   "about": {
-    "description": "Provider name before the model name in the DeepSeek Harness composer | 在 DSH 输入框的模型位显示供应商名",
-    "order": "en-zh"
+    "description": "在 DSH 输入框的模型位显示供应商名 | Provider name before the model name in the DeepSeek Harness composer",
+    "order": "zh-en"
   },
   "comments": {
     "english": true,

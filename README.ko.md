@@ -1,12 +1,12 @@
 # dsh-model-provider-info
 
-**한국어** · [English](README.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+**한국어** · [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
 [![hygiene](https://github.com/yanxijian/dsh-model-provider-info/actions/workflows/hygiene.yml/badge.svg)](https://github.com/yanxijian/dsh-model-provider-info/actions/workflows/hygiene.yml)
 [![npm](https://img.shields.io/npm/v/dsh-model-provider-info.svg)](https://www.npmjs.com/package/dsh-model-provider-info)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<!-- translated-from: README.md sha256:807f4df950a9 -->
+<!-- translated-from: README.md sha256:c835310ffa66 -->
 
 DeepSeek Harness 입력창의 모델 자리에 모델 이름 앞에 공급자 이름을 표시하고, 서드파티 경로에는 고유한
 시각적 무게를 부여합니다.

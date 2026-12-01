@@ -1,12 +1,12 @@
 # dsh-model-provider-info
 
-**日本語** · [English](README.md) · [简体中文](README.zh-CN.md) · [한국어](README.ko.md)
+**日本語** · [简体中文](README.md) · [English](README.en.md) · [한국어](README.ko.md)
 
 [![hygiene](https://github.com/yanxijian/dsh-model-provider-info/actions/workflows/hygiene.yml/badge.svg)](https://github.com/yanxijian/dsh-model-provider-info/actions/workflows/hygiene.yml)
 [![npm](https://img.shields.io/npm/v/dsh-model-provider-info.svg)](https://www.npmjs.com/package/dsh-model-provider-info)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<!-- translated-from: README.md sha256:807f4df950a9 -->
+<!-- translated-from: README.md sha256:c835310ffa66 -->
 
 DeepSeek Harness の入力欄のモデル位置に、モデル名より前にプロバイダー名を表示し、サードパーティの経路には
 独自の視覚的な重みを与えます。
